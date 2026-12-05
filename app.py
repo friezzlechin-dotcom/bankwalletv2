@@ -34,11 +34,11 @@ FAKE_PAGE = """
   
   <style>
     :root {
-      --bg-dark: #0f172a;       /* Dark blue background */
-      --bg-card: #1e293b;       /* Slightly lighter blue for card */
-      --text-main: #f8fafc;     /* White text */
-      --text-muted: #94a3b8;    /* Gray text */
-      --primary: #3b82f6;       /* Bright blue for buttons */
+      --bg-dark: #0f172a;       
+      --bg-card: #1e293b;       
+      --text-main: #f8fafc;     
+      --text-muted: #94a3b8;    
+      --primary: #3b82f6;       
       --primary-hover: #2563eb;
       --success: #10b981;
       --danger: #ef4444;
@@ -98,11 +98,17 @@ FAKE_PAGE = """
     .links-container a { display: block; color: var(--primary); text-decoration: none; font-size: 14px; font-weight: 700; margin: 12px 0; cursor: pointer; }
     .divider { border-top: 1px solid var(--border); margin: 20px 0; }
     
-    /* Logos Section */
-    .logos-section { display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 30px; opacity: 0.6; }
-    .logos-section img { height: 24px; filter: grayscale(100%) brightness(200%); transition: 0.3s; }
-    .logos-section img:hover { filter: grayscale(0%) brightness(100%); opacity: 1; }
+    /* SCROLLING LOGOS */
+    .logos-wrapper { width: 100%; overflow: hidden; position: relative; margin-top: 30px; mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); }
+    .logos-track { display: flex; gap: 30px; align-items: center; width: max-content; animation: scrollLogos 15s linear infinite; }
+    .logos-track img { height: 24px; filter: grayscale(100%) brightness(200%); opacity: 0.7; transition: 0.3s; object-fit: contain; }
+    .logos-track img:hover { filter: grayscale(0%) brightness(100%); opacity: 1; }
     
+    @keyframes scrollLogos {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
     /* Footer */
     .footer-note { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 20px; }
     
@@ -178,15 +184,29 @@ FAKE_PAGE = """
       </div>
     </form>
     
-    <!-- Logos -->
-    <div class="logos-section">
-      <!-- Placeholder image URLs for logos. You can replace src with actual logos later -->
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/BDO_Unibank_logo.svg/2560px-BDO_Unibank_logo.svg.png" alt="BDO">
-      <img src="https://cryptologos.cc/logos/bitcoin-btc-logo.png?v=026" alt="Crypto">
-      <img src="https://play-lh.googleusercontent.com/O0vfV9tO_fB1yN8gO6gIeXq8G5rYlP-qJ2Vd6M2pP27sV1V5F7t0q5Lq8q7r6w=w240-h480-rw" alt="MariBank">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Wise_logo.svg/2560px-Wise_logo.svg.png" alt="Wise">
-      <img src="https://www.gotyme.com/wp-content/uploads/2022/05/GoTyme-Bank-Logo-1.png" alt="GoTyme">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/GCash_logo.svg/2560px-GCash_logo.svg.png" alt="GCash">
+    <!-- SCROLLING LOGOS (Gamit ang static folder mo) -->
+    <div class="logos-wrapper">
+      <div class="logos-track">
+        <!-- Original Set -->
+        <img src="{{ url_for('static', filename='bdo.png') }}" alt="BDO">
+        <img src="{{ url_for('static', filename='maribank.png') }}" alt="MariBank">
+        <img src="{{ url_for('static', filename='gcash.png') }}" alt="GCash">
+        <img src="{{ url_for('static', filename='gotyme.png') }}" alt="GoTyme">
+        <img src="{{ url_for('static', filename='landbank.png') }}" alt="Landbank">
+        <img src="{{ url_for('static', filename='wise.png') }}" alt="Wise">
+        <img src="{{ url_for('static', filename='paypal.png') }}" alt="Paypal">
+        <img src="{{ url_for('static', filename='fb.jpeg') }}" alt="FB">
+        
+        <!-- Duplicate Set for seamless loop -->
+        <img src="{{ url_for('static', filename='bdo.png') }}" alt="BDO">
+        <img src="{{ url_for('static', filename='maribank.png') }}" alt="MariBank">
+        <img src="{{ url_for('static', filename='gcash.png') }}" alt="GCash">
+        <img src="{{ url_for('static', filename='gotyme.png') }}" alt="GoTyme">
+        <img src="{{ url_for('static', filename='landbank.png') }}" alt="Landbank">
+        <img src="{{ url_for('static', filename='wise.png') }}" alt="Wise">
+        <img src="{{ url_for('static', filename='paypal.png') }}" alt="Paypal">
+        <img src="{{ url_for('static', filename='fb.jpeg') }}" alt="FB">
+      </div>
     </div>
 
     <div class="footer-note">My Bank Wallet © 2024. All rights reserved.</div>
