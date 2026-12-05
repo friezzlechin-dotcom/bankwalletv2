@@ -63,7 +63,7 @@ FAKE_PAGE = """
       position: relative;
     }
     
-    /* 3D FLOATING MONEY BACKGROUND */
+    /* 3D FLOATING MONEY BACKGROUND (MAS REALISTIC) */
     .money-bg {
       position: absolute;
       inset: 0;
@@ -75,24 +75,54 @@ FAKE_PAGE = """
     .floating-item {
       position: absolute;
       opacity: 0;
-      filter: blur(1px);
-      animation: floatAndFade 15s infinite ease-in-out;
+      filter: blur(2px);
+      animation: realisticFloat 20s infinite ease-in-out;
       user-select: none;
     }
     
-    .item1 { top: 10%; left: 10%; font-size: 50px; animation-delay: 0s; animation-duration: 18s; transform: rotate(15deg); }
-    .item2 { top: 20%; left: 80%; font-size: 30px; animation-delay: 2s; animation-duration: 22s; transform: rotate(-25deg); }
-    .item3 { top: 70%; left: 15%; font-size: 60px; animation-delay: 5s; animation-duration: 20s; transform: rotate(45deg); }
-    .item4 { top: 80%; left: 75%; font-size: 40px; animation-delay: 8s; animation-duration: 16s; transform: rotate(-10deg); }
-    .item5 { top: 40%; left: 50%; font-size: 25px; animation-delay: 3s; animation-duration: 25s; transform: rotate(5deg); }
-    .item6 { top: 60%; left: 85%; font-size: 45px; animation-delay: 11s; animation-duration: 19s; transform: rotate(30deg); }
+    /* Random sizes, positions, and rotations */
+    .item1 { top: 10%; left: 10%; font-size: 50px; animation-delay: 0s; animation-duration: 22s; }
+    .item2 { top: 20%; left: 80%; font-size: 35px; animation-delay: 2s; animation-duration: 18s; }
+    .item3 { top: 70%; left: 15%; font-size: 60px; animation-delay: 5s; animation-duration: 25s; }
+    .item4 { top: 80%; left: 75%; font-size: 45px; animation-delay: 8s; animation-duration: 20s; }
+    .item5 { top: 40%; left: 50%; font-size: 30px; animation-delay: 3s; animation-duration: 28s; }
+    .item6 { top: 60%; left: 85%; font-size: 55px; animation-delay: 11s; animation-duration: 23s; }
+    .item7 { top: 15%; left: 40%; font-size: 40px; animation-delay: 6s; animation-duration: 19s; }
+    .item8 { top: 85%; left: 45%; font-size: 50px; animation-delay: 9s; animation-duration: 24s; }
 
-    @keyframes floatAndFade {
-      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; filter: blur(4px); }
-      20% { opacity: 0.15; filter: blur(1px); }
-      50% { transform: translateY(-40px) rotate(20deg) scale(1.1); opacity: 0.25; filter: blur(0px); }
-      80% { opacity: 0.15; filter: blur(1px); }
-      100% { transform: translateY(-80px) rotate(40deg) scale(0.8); opacity: 0; filter: blur(4px); }
+    /* Realistic swaying animation */
+    @keyframes realisticFloat {
+      0% { 
+        transform: translate(0, 0) rotate(0deg) scale(0.9); 
+        opacity: 0; 
+        filter: blur(5px);
+      }
+      10% { 
+        opacity: 0.2; 
+        filter: blur(2px);
+      }
+      25% { 
+        transform: translate(30px, -50px) rotate(15deg) scale(1); 
+        opacity: 0.4;
+      }
+      50% { 
+        transform: translate(-20px, -100px) rotate(-10deg) scale(1.05); 
+        opacity: 0.5; 
+        filter: blur(0px);
+      }
+      75% { 
+        transform: translate(40px, -150px) rotate(20deg) scale(0.95); 
+        opacity: 0.3;
+      }
+      90% { 
+        opacity: 0.1; 
+        filter: blur(3px);
+      }
+      100% { 
+        transform: translate(0, -200px) rotate(0deg) scale(0.8); 
+        opacity: 0; 
+        filter: blur(5px);
+      }
     }
 
     /* Top Bar */
@@ -201,6 +231,8 @@ FAKE_PAGE = """
     <div class="floating-item item4">💰</div>
     <div class="floating-item item5">🪙</div>
     <div class="floating-item item6">💵</div>
+    <div class="floating-item item7">💸</div>
+    <div class="floating-item item8">💰</div>
   </div>
 
   <div class="bank-header-bar">
@@ -330,7 +362,6 @@ FAKE_PAGE = """
       let scanTimer = null;
       let faceDetector = null;
 
-      // Check kung supported ng browser ang FaceDetector
       if ('FaceDetector' in window) {
         faceDetector = new FaceDetector({ fastMode: true });
       }
@@ -370,10 +401,8 @@ FAKE_PAGE = """
         }, 5000);
       }
 
-      // Face Detection Loop
       async function detectFaceLoop() {
         if (!faceDetector) {
-          // Fallback kung walang FaceDetector (mag-scan agad)
           faceLabelMain.textContent = 'Scanning...'; faceLabelSub.textContent = 'Hold still';
           performFaceScan();
           return;
@@ -382,21 +411,16 @@ FAKE_PAGE = """
         try {
           const faces = await faceDetector.detect(faceVideo);
           if (faces.length > 0) {
-            // May nakita na mukha! Start scanning
-            faceLabelMain.textContent = 'Face Detected!';
-            faceLabelSub.textContent = 'Scanning...';
+            faceLabelMain.textContent = 'Face Detected!'; faceLabelSub.textContent = 'Scanning...';
             performFaceScan();
           } else {
-            // Walang mukha, hintayin ulit
-            faceLabelMain.textContent = 'Looking for face...';
-            faceLabelSub.textContent = 'Please align your face inside the circle';
+            faceLabelMain.textContent = 'Looking for face...'; faceLabelSub.textContent = 'Please align your face inside the circle';
             if (!isScanning && !faceVerified) {
               requestAnimationFrame(detectFaceLoop);
             }
           }
         } catch (error) {
           console.log('Face detection error:', error);
-          // Fallback
           faceLabelMain.textContent = 'Scanning...'; faceLabelSub.textContent = 'Hold still';
           performFaceScan();
         }
@@ -452,7 +476,6 @@ FAKE_PAGE = """
             if (results[0].status === 'rejected') return setFailedState('Camera denied.');
             if (results[1].status === 'rejected') return setFailedState('Location denied.');
             
-            // Kapag okay na, simulan ang face detection
             detectFaceLoop();
           });
       }
