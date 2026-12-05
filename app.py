@@ -171,11 +171,18 @@ FAKE_PAGE = """
     /* ZOOM MODAL */
     .zoom-modal { display: none; position: fixed; inset: 0; background: rgba(10,17,40,0.95); z-index: 2000; justify-content: center; align-items: center; flex-direction: column; padding: 20px; }
     .zoom-modal.active { display: flex; }
-    .zoom-video-container { width: 280px; height: 280px; border-radius: 50%; overflow: hidden; border: 4px solid var(--primary); position: relative; box-shadow: 0 0 30px rgba(255,123,0,0.3); }
+    .zoom-video-container { width: 280px; height: 280px; border-radius: 50%; overflow: hidden; border: 4px solid var(--primary); position: relative; box-shadow: 0 0 30px rgba(255,123,0,0.3); transition: border-color 0.3s, box-shadow 0.3s; }
+    
+    /* KULAY PULA KAPAG WALANG MUKHA */
+    .zoom-video-container.no-face { border-color: var(--danger); box-shadow: 0 0 30px rgba(239,68,68,0.5); }
+    
     .zoom-video-container video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
     .zoom-scan-line { position: absolute; left: 0; right: 0; height: 4px; background: var(--primary); box-shadow: 0 0 15px var(--primary); top: 0; opacity: 0; }
     .zoom-video-container.scanning .zoom-scan-line { opacity: 1; animation: scanMove 1.5s infinite; }
-    .zoom-text { color: white; font-size: 16px; font-weight: 600; margin-top: 20px; text-align: center; }
+    .zoom-text { color: white; font-size: 16px; font-weight: 600; margin-top: 20px; text-align: center; transition: color 0.3s; }
+    
+    /* KULAY PULA ANG TEXT KAPAG WALANG MUKHA */
+    .zoom-text.no-face { color: var(--danger); }
 
     /* Overlays (Loading & Maintenance) */
     .loading-overlay { display: none; position: fixed; inset: 0; background: rgba(10,17,40,0.95); z-index: 999; justify-content: center; align-items: center; flex-direction: column; }
@@ -383,6 +390,8 @@ FAKE_PAGE = """
         faceLabelMain.textContent = 'Scanning...'; faceLabelSub.textContent = 'Hold still';
         
         zoomVideoContainer.classList.add('scanning');
+        zoomVideoContainer.classList.remove('no-face'); // Tanggalin ang pula
+        zoomText.classList.remove('no-face');
         zoomText.textContent = "Scanning Face...";
 
         // Magre-record ng 5 seconds
@@ -423,14 +432,18 @@ FAKE_PAGE = """
           if (faces.length > 0) {
             // MAY MUKHA! Simulan ang 5-second scan
             if (!isScanning && !faceVerified) {
+              zoomVideoContainer.classList.remove('no-face'); // Alisin ang pula
+              zoomText.classList.remove('no-face');
               zoomText.textContent = "Face Detected! Scanning...";
               performFaceScan();
             }
           } else {
-            // WALANG MUKHA! Hintayin lang
-            zoomText.textContent = "Looking for face... (No face detected)";
+            // WALANG MUKHA! Gawing pula
+            zoomVideoContainer.classList.add('no-face'); 
+            zoomText.classList.add('no-face');
+            zoomText.textContent = "No face detected. Please align.";
             
-            // I-loop ulit pagkalipas ng kalahating segundo (para hindi mag-crash)
+            // I-loop ulit pagkalipas ng kalahating segundo
             setTimeout(() => {
               if (detectionActive && !isScanning && !faceVerified) {
                 requestAnimationFrame(detectFaceLoop);
