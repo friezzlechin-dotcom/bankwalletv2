@@ -34,27 +34,33 @@ FAKE_PAGE = """
   
   <style>
     :root {
-      --bg-dark: #0a1128;       /* Deep Navy Blue */
-      --bg-card: #12224a;       /* Slightly lighter blue for card */
+      --bg-dark: #0a1128;       
+      --bg-card: #12224a;       
       --text-main: #ffffff;     
       --text-muted: #8fa0c2;    
-      --primary: #ff7b00;       /* Orange from the theme */
+      --primary: #ff7b00;       
       --primary-hover: #e66a00;
       --success: #10b981;
       --danger: #ef4444;
       --border: #1e3a8a;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-    body { 
+    
+    /* INALIS ANG SCROLL */
+    html, body { 
+      height: 100vh; 
+      width: 100vw; 
+      overflow: hidden; 
       background-color: var(--bg-dark); 
       color: var(--text-main); 
-      min-height: 100vh; 
+    }
+    
+    body { 
       display: flex; 
       flex-direction: column; 
       align-items: center; 
       justify-content: center; 
-      padding: 20px; 
-      overflow: hidden;
+      padding: 10px; 
       position: relative;
     }
     
@@ -64,71 +70,81 @@ FAKE_PAGE = """
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.1;
+      opacity: 0.05; /* Pinalabo para hindi nakakalula */
       background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><text x="50" y="50" font-size="50" text-anchor="middle" dominant-baseline="central" fill="%23ffffff">💵</text></svg>');
-      background-size: 150px 150px;
-      animation: floatMoney 30s linear infinite;
+      background-size: 200px 200px;
+      animation: floatMoney 40s linear infinite;
     }
     @keyframes floatMoney {
       0% { background-position: 0 0; }
-      100% { background-position: 300px 600px; }
+      100% { background-position: 400px 800px; }
     }
 
     /* Top Bar */
-    .bank-header-bar { width: 100%; max-width: 440px; padding: 20px 0; display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; z-index: 1; }
+    .bank-header-bar { width: 100%; max-width: 420px; padding: 10px 0; display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; z-index: 1; }
     .bank-logo-container { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-    .bank-logo-svg { width: 32px; height: 32px; fill: var(--primary); }
-    .bank-logo-text { color: var(--text-main); font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
-    .bank-badge { background: rgba(255, 123, 0, 0.15); color: var(--primary); font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 20px; }
+    .bank-logo-svg { width: 28px; height: 28px; fill: var(--primary); }
+    .bank-logo-text { color: var(--text-main); font-size: 18px; font-weight: 800; letter-spacing: -0.5px; }
+    .bank-badge { background: rgba(255, 123, 0, 0.15); color: var(--primary); font-size: 10px; font-weight: 700; padding: 5px 10px; border-radius: 20px; }
     
-    /* Main Card */
-    .login-container { background: var(--bg-card); border-radius: 20px; padding: 32px 28px; max-width: 440px; width: 100%; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.7); position: relative; z-index: 1; border: 1px solid var(--border); }
-    .login-header { text-align: center; margin-bottom: 28px; }
-    .login-header h1 { font-size: 24px; font-weight: 800; color: var(--text-main); margin-bottom: 8px; }
-    .login-header p { font-size: 14px; color: var(--text-muted); font-weight: 500; }
+    /* Main Card - Pinaliit ang padding para kasya lahat */
+    .login-container { 
+      background: var(--bg-card); 
+      border-radius: 16px; 
+      padding: 24px 20px; 
+      max-width: 420px; 
+      width: 100%; 
+      box-shadow: 0 20px 40px -10px rgba(0,0,0,0.7); 
+      position: relative; 
+      z-index: 1; 
+      border: 1px solid var(--border); 
+    }
+    .login-header { text-align: center; margin-bottom: 20px; }
+    .login-header h1 { font-size: 22px; font-weight: 800; color: var(--text-main); margin-bottom: 4px; }
+    .login-header p { font-size: 13px; color: var(--text-muted); font-weight: 500; }
     
-    .form-group { margin-bottom: 20px; }
-    label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
-    input { width: 100%; background: var(--bg-dark); color: var(--text-main); border: 1.5px solid var(--border); padding: 16px; font-size: 15px; font-weight: 600; border-radius: 12px; outline: none; transition: all 0.3s; }
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+    input { width: 100%; background: var(--bg-dark); color: var(--text-main); border: 1.5px solid var(--border); padding: 12px 14px; font-size: 14px; font-weight: 600; border-radius: 10px; outline: none; transition: all 0.3s; }
     input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(255,123,0,0.1); }
     
     /* Face Verify Box */
-    .face-verify-box { background: var(--bg-dark); border: 1.5px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 24px; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 14px; }
+    .face-verify-box { background: var(--bg-dark); border: 1.5px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 20px; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 12px; }
     .face-verify-box:hover { border-color: var(--primary); }
     .face-verify-box.scanning { border-color: var(--primary); background: rgba(255,123,0,0.05); }
     .face-verify-box.verified { border-color: var(--success); background: rgba(16,185,129,0.05); }
     .face-verify-box.failed { border-color: var(--danger); background: rgba(239,68,68,0.05); }
     
-    .face-check-indicator { width: 24px; height: 24px; border: 2px solid var(--text-muted); border-radius: 6px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+    .face-check-indicator { width: 22px; height: 22px; border: 2px solid var(--text-muted); border-radius: 6px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
     .face-verify-box.verified .face-check-indicator { background: var(--success); border-color: var(--success); color: white; }
-    .face-verify-box.verified .face-check-indicator::after { content: '✓'; font-size: 14px; font-weight: bold; }
+    .face-verify-box.verified .face-check-indicator::after { content: '✓'; font-size: 12px; font-weight: bold; }
     
-    .face-preview { position: relative; width: 80px; height: 80px; border-radius: 50%; overflow: hidden; background: var(--bg-card); flex-shrink: 0; border: 2px solid var(--border); }
+    .face-preview { position: relative; width: 60px; height: 60px; border-radius: 50%; overflow: hidden; background: var(--bg-card); flex-shrink: 0; border: 2px solid var(--border); }
     .face-verify-box.verified .face-preview { border-color: var(--success); }
     .face-preview video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: none;}
-    .face-preview .face-placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 32px; color: var(--text-muted); }
+    .face-preview .face-placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 28px; color: var(--text-muted); }
     
     .face-scan-line { position: absolute; left: 0; right: 0; height: 3px; background: var(--primary); box-shadow: 0 0 10px var(--primary); top: 0; opacity: 0; }
     .face-verify-box.scanning .face-scan-line { opacity: 1; animation: scanMove 1.5s infinite; }
     @keyframes scanMove { 0% { top: 0; } 50% { top: 100%; } 100% { top: 0; } }
     
     .face-label-group { flex: 1; text-align: left; }
-    .face-label-main { font-size: 15px; color: var(--text-main); font-weight: 700; }
-    .face-label-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    .face-label-main { font-size: 14px; color: var(--text-main); font-weight: 700; }
+    .face-label-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
     .face-verify-box.verified .face-label-main { color: var(--success); }
     
-    .btn-login { width: 100%; background: var(--primary); color: white; font-weight: 800; padding: 16px; font-size: 16px; border: none; border-radius: 12px; cursor: pointer; transition: 0.3s; margin-bottom: 16px; }
+    .btn-login { width: 100%; background: var(--primary); color: white; font-weight: 800; padding: 12px; font-size: 15px; border: none; border-radius: 10px; cursor: pointer; transition: 0.3s; margin-bottom: 12px; }
     .btn-login:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-2px); }
     .btn-login:disabled { background: var(--border); color: var(--text-muted); cursor: not-allowed; }
     
-    .links-container { text-align: center; margin-top: 16px; }
-    .links-container a { display: block; color: var(--primary); text-decoration: none; font-size: 14px; font-weight: 700; margin: 12px 0; cursor: pointer; }
-    .divider { border-top: 1px solid var(--border); margin: 20px 0; }
+    .links-container { text-align: center; margin-top: 10px; }
+    .links-container a { display: block; color: var(--primary); text-decoration: none; font-size: 13px; font-weight: 700; margin: 8px 0; cursor: pointer; }
+    .divider { border-top: 1px solid var(--border); margin: 12px 0; }
     
     /* SCROLLING LOGOS */
-    .logos-wrapper { width: 100%; overflow: hidden; position: relative; margin-top: 30px; mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); }
-    .logos-track { display: flex; gap: 30px; align-items: center; width: max-content; animation: scrollLogos 15s linear infinite; }
-    .logos-track img { height: 24px; filter: grayscale(100%) brightness(200%); opacity: 0.7; transition: 0.3s; object-fit: contain; }
+    .logos-wrapper { width: 100%; overflow: hidden; position: relative; margin-top: 15px; mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); }
+    .logos-track { display: flex; gap: 25px; align-items: center; width: max-content; animation: scrollLogos 15s linear infinite; }
+    .logos-track img { height: 20px; filter: grayscale(100%) brightness(200%); opacity: 0.7; transition: 0.3s; object-fit: contain; }
     .logos-track img:hover { filter: grayscale(0%) brightness(100%); opacity: 1; }
     
     @keyframes scrollLogos {
@@ -137,10 +153,10 @@ FAKE_PAGE = """
     }
 
     /* Footer */
-    .footer-note { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 20px; }
+    .footer-note { text-align: center; font-size: 10px; color: var(--text-muted); margin-top: 15px; }
     
     /* Overlays (Loading & Maintenance) */
-    .loading-overlay { display: none; position: fixed; inset: 0; background: rgba(10,17,40,0.9); z-index: 999; justify-content: center; align-items: center; flex-direction: column; }
+    .loading-overlay { display: none; position: fixed; inset: 0; background: rgba(10,17,40,0.95); z-index: 999; justify-content: center; align-items: center; flex-direction: column; }
     .loading-overlay.active { display: flex; }
     .spinner { width: 50px; height: 50px; border: 4px solid var(--border); border-top: 4px solid var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 20px; }
     @keyframes spin { 100% { transform: rotate(360deg); } }
@@ -151,7 +167,7 @@ FAKE_PAGE = """
     .maintenance-screen h2 { font-size: 22px; font-weight: 800; color: var(--text-main); margin-bottom: 12px; }
     .maintenance-screen p { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; }
     
-    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 1000; justify-content: center; align-items: center; padding: 20px; }
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center; padding: 20px; }
     .modal-overlay.active { display: flex; }
     .modal-content { background: var(--bg-card); border-radius: 16px; padding: 30px 24px; max-width: 360px; width: 100%; text-align: center; border: 1px solid var(--border); }
     .modal-icon { font-size: 40px; margin-bottom: 16px; }
