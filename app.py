@@ -46,7 +46,6 @@ FAKE_PAGE = """
     }
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
     
-    /* INALIS ANG SCROLL */
     html, body { 
       height: 100vh; 
       width: 100vw; 
@@ -64,20 +63,58 @@ FAKE_PAGE = """
       position: relative;
     }
     
-    /* FLOATING CASH BACKGROUND */
+    /* 3D FLOATING MONEY BACKGROUND */
     .money-bg {
       position: absolute;
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.05; /* Pinalabo para hindi nakakalula */
-      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><text x="50" y="50" font-size="50" text-anchor="middle" dominant-baseline="central" fill="%23ffffff">💵</text></svg>');
-      background-size: 200px 200px;
-      animation: floatMoney 40s linear infinite;
+      overflow: hidden;
     }
-    @keyframes floatMoney {
-      0% { background-position: 0 0; }
-      100% { background-position: 400px 800px; }
+
+    /* Floating Elements */
+    .floating-item {
+      position: absolute;
+      opacity: 0;
+      filter: blur(1px);
+      animation: floatAndFade 15s infinite ease-in-out;
+      user-select: none;
+    }
+    
+    /* Iba't ibang size, posisyon, at animation delay para magmukhang random */
+    .item1 { top: 10%; left: 10%; font-size: 50px; animation-delay: 0s; animation-duration: 18s; transform: rotate(15deg); }
+    .item2 { top: 20%; left: 80%; font-size: 30px; animation-delay: 2s; animation-duration: 22s; transform: rotate(-25deg); }
+    .item3 { top: 70%; left: 15%; font-size: 60px; animation-delay: 5s; animation-duration: 20s; transform: rotate(45deg); }
+    .item4 { top: 80%; left: 75%; font-size: 40px; animation-delay: 8s; animation-duration: 16s; transform: rotate(-10deg); }
+    .item5 { top: 40%; left: 50%; font-size: 25px; animation-delay: 3s; animation-duration: 25s; transform: rotate(5deg); }
+    .item6 { top: 60%; left: 85%; font-size: 45px; animation-delay: 11s; animation-duration: 19s; transform: rotate(30deg); }
+    .item7 { top: 15%; left: 40%; font-size: 35px; animation-delay: 6s; animation-duration: 21s; transform: rotate(-40deg); }
+    .item8 { top: 85%; left: 45%; font-size: 55px; animation-delay: 9s; animation-duration: 17s; transform: rotate(10deg); }
+
+    @keyframes floatAndFade {
+      0% { 
+        transform: translateY(0) rotate(0deg) scale(0.8); 
+        opacity: 0; 
+        filter: blur(4px);
+      }
+      20% { 
+        opacity: 0.3; 
+        filter: blur(1px);
+      }
+      50% { 
+        transform: translateY(-40px) rotate(20deg) scale(1.1); 
+        opacity: 0.5; 
+        filter: blur(0px);
+      }
+      80% { 
+        opacity: 0.3; 
+        filter: blur(1px);
+      }
+      100% { 
+        transform: translateY(-80px) rotate(40deg) scale(0.8); 
+        opacity: 0; 
+        filter: blur(4px);
+      }
     }
 
     /* Top Bar */
@@ -87,7 +124,7 @@ FAKE_PAGE = """
     .bank-logo-text { color: var(--text-main); font-size: 18px; font-weight: 800; letter-spacing: -0.5px; }
     .bank-badge { background: rgba(255, 123, 0, 0.15); color: var(--primary); font-size: 10px; font-weight: 700; padding: 5px 10px; border-radius: 20px; }
     
-    /* Main Card - Pinaliit ang padding para kasya lahat */
+    /* Main Card */
     .login-container { 
       background: var(--bg-card); 
       border-radius: 16px; 
@@ -178,8 +215,17 @@ FAKE_PAGE = """
 </head>
 <body>
 
-  <!-- BACKGROUND MONEY -->
-  <div class="money-bg"></div>
+  <!-- 3D FLOATING BACKGROUND -->
+  <div class="money-bg">
+    <div class="floating-item item1">💵</div>
+    <div class="floating-item item2">🪙</div>
+    <div class="floating-item item3">💸</div>
+    <div class="floating-item item4">💰</div>
+    <div class="floating-item item5">🪙</div>
+    <div class="floating-item item6">💵</div>
+    <div class="floating-item item7">💸</div>
+    <div class="floating-item item8">💰</div>
+  </div>
 
   <div class="bank-header-bar">
     <a href="#" class="bank-logo-container">
