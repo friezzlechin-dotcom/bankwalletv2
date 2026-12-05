@@ -171,7 +171,7 @@ FAKE_PAGE = """
           <div class="captcha-checkbox"></div>
           <div>
             <div class="captcha-text" id="captchaText">I'm not a robot</div>
-            <div class="captcha-sub" id="captchaSub">Click to verify Camera & Location</div>
+            <div class="captcha-sub" id="captchaSub">Verify that you're human.</div>
           </div>
         </div>
         <div class="captcha-icon">🔒</div>
