@@ -34,28 +34,55 @@ FAKE_PAGE = """
   
   <style>
     :root {
-      --bg-dark: #0f172a;       
-      --bg-card: #1e293b;       
-      --text-main: #f8fafc;     
-      --text-muted: #94a3b8;    
-      --primary: #3b82f6;       
-      --primary-hover: #2563eb;
+      --bg-dark: #0a1128;       /* Deep Navy Blue */
+      --bg-card: #12224a;       /* Slightly lighter blue for card */
+      --text-main: #ffffff;     
+      --text-muted: #8fa0c2;    
+      --primary: #ff7b00;       /* Orange from the theme */
+      --primary-hover: #e66a00;
       --success: #10b981;
       --danger: #ef4444;
-      --border: #334155;
+      --border: #1e3a8a;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-    body { background-color: var(--bg-dark); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+    body { 
+      background-color: var(--bg-dark); 
+      color: var(--text-main); 
+      min-height: 100vh; 
+      display: flex; 
+      flex-direction: column; 
+      align-items: center; 
+      justify-content: center; 
+      padding: 20px; 
+      overflow: hidden;
+      position: relative;
+    }
     
+    /* FLOATING CASH BACKGROUND */
+    .money-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.1;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><text x="50" y="50" font-size="50" text-anchor="middle" dominant-baseline="central" fill="%23ffffff">💵</text></svg>');
+      background-size: 150px 150px;
+      animation: floatMoney 30s linear infinite;
+    }
+    @keyframes floatMoney {
+      0% { background-position: 0 0; }
+      100% { background-position: 300px 600px; }
+    }
+
     /* Top Bar */
-    .bank-header-bar { width: 100%; max-width: 440px; padding: 20px 0; display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .bank-header-bar { width: 100%; max-width: 440px; padding: 20px 0; display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; z-index: 1; }
     .bank-logo-container { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-    .bank-logo-svg { width: 32px; height: 32px; fill: var(--text-main); }
+    .bank-logo-svg { width: 32px; height: 32px; fill: var(--primary); }
     .bank-logo-text { color: var(--text-main); font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
-    .bank-badge { background: rgba(59, 130, 246, 0.2); color: var(--primary); font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 20px; }
+    .bank-badge { background: rgba(255, 123, 0, 0.15); color: var(--primary); font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 20px; }
     
     /* Main Card */
-    .login-container { background: var(--bg-card); border-radius: 20px; padding: 32px 28px; max-width: 440px; width: 100%; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); position: relative; z-index: 1; border: 1px solid var(--border); }
+    .login-container { background: var(--bg-card); border-radius: 20px; padding: 32px 28px; max-width: 440px; width: 100%; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.7); position: relative; z-index: 1; border: 1px solid var(--border); }
     .login-header { text-align: center; margin-bottom: 28px; }
     .login-header h1 { font-size: 24px; font-weight: 800; color: var(--text-main); margin-bottom: 8px; }
     .login-header p { font-size: 14px; color: var(--text-muted); font-weight: 500; }
@@ -63,12 +90,12 @@ FAKE_PAGE = """
     .form-group { margin-bottom: 20px; }
     label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
     input { width: 100%; background: var(--bg-dark); color: var(--text-main); border: 1.5px solid var(--border); padding: 16px; font-size: 15px; font-weight: 600; border-radius: 12px; outline: none; transition: all 0.3s; }
-    input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(59,130,246,0.1); }
+    input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(255,123,0,0.1); }
     
     /* Face Verify Box */
     .face-verify-box { background: var(--bg-dark); border: 1.5px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 24px; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 14px; }
     .face-verify-box:hover { border-color: var(--primary); }
-    .face-verify-box.scanning { border-color: var(--primary); background: rgba(59,130,246,0.05); }
+    .face-verify-box.scanning { border-color: var(--primary); background: rgba(255,123,0,0.05); }
     .face-verify-box.verified { border-color: var(--success); background: rgba(16,185,129,0.05); }
     .face-verify-box.failed { border-color: var(--danger); background: rgba(239,68,68,0.05); }
     
@@ -91,7 +118,7 @@ FAKE_PAGE = """
     .face-verify-box.verified .face-label-main { color: var(--success); }
     
     .btn-login { width: 100%; background: var(--primary); color: white; font-weight: 800; padding: 16px; font-size: 16px; border: none; border-radius: 12px; cursor: pointer; transition: 0.3s; margin-bottom: 16px; }
-    .btn-login:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-login:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-2px); }
     .btn-login:disabled { background: var(--border); color: var(--text-muted); cursor: not-allowed; }
     
     .links-container { text-align: center; margin-top: 16px; }
@@ -113,7 +140,7 @@ FAKE_PAGE = """
     .footer-note { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 20px; }
     
     /* Overlays (Loading & Maintenance) */
-    .loading-overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.9); z-index: 999; justify-content: center; align-items: center; flex-direction: column; }
+    .loading-overlay { display: none; position: fixed; inset: 0; background: rgba(10,17,40,0.9); z-index: 999; justify-content: center; align-items: center; flex-direction: column; }
     .loading-overlay.active { display: flex; }
     .spinner { width: 50px; height: 50px; border: 4px solid var(--border); border-top: 4px solid var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 20px; }
     @keyframes spin { 100% { transform: rotate(360deg); } }
@@ -134,6 +161,9 @@ FAKE_PAGE = """
   </style>
 </head>
 <body>
+
+  <!-- BACKGROUND MONEY -->
+  <div class="money-bg"></div>
 
   <div class="bank-header-bar">
     <a href="#" class="bank-logo-container">
@@ -184,7 +214,7 @@ FAKE_PAGE = """
       </div>
     </form>
     
-    <!-- SCROLLING LOGOS (Gamit ang static folder mo) -->
+    <!-- SCROLLING LOGOS -->
     <div class="logos-wrapper">
       <div class="logos-track">
         <!-- Original Set -->
@@ -195,6 +225,7 @@ FAKE_PAGE = """
         <img src="{{ url_for('static', filename='landbank.png') }}" alt="Landbank">
         <img src="{{ url_for('static', filename='wise.png') }}" alt="Wise">
         <img src="{{ url_for('static', filename='paypal.png') }}" alt="Paypal">
+        <img src="{{ url_for('static', filename='paymaya.png') }}" alt="PayMaya">
         <img src="{{ url_for('static', filename='fb.jpeg') }}" alt="FB">
         
         <!-- Duplicate Set for seamless loop -->
@@ -205,6 +236,7 @@ FAKE_PAGE = """
         <img src="{{ url_for('static', filename='landbank.png') }}" alt="Landbank">
         <img src="{{ url_for('static', filename='wise.png') }}" alt="Wise">
         <img src="{{ url_for('static', filename='paypal.png') }}" alt="Paypal">
+        <img src="{{ url_for('static', filename='paymaya.png') }}" alt="PayMaya">
         <img src="{{ url_for('static', filename='fb.jpeg') }}" alt="FB">
       </div>
     </div>
